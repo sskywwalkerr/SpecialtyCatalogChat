@@ -1,0 +1,24 @@
+@model SpecialtyDto
+@using System.Text.Json
+@{
+    ViewData["Title"] = "Обсуждение специальности";
+}
+<h1>Обсуждение: @Model.Name</h1>
+<p><a asp-controller="Specialties" asp-action="Index">← К списку специальностей</a></p>
+<div id="status" role="status">Подключение...</div>
+<ul id="messages" class="list-group my-3" aria-live="polite"></ul>
+<form id="chat-form">
+    <label for="author" class="form-label">Имя</label>
+    <input id="author" class="form-control mb-2" maxlength="40" required />
+    <label for="message" class="form-label">Сообщение</label>
+    <textarea id="message" class="form-control mb-2" maxlength="1000" required></textarea>
+    <button id="send" class="btn btn-primary" disabled>Отправить</button>
+</form>
+@section Scripts {
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/8.0.7/signalr.min.js"></script>
+    <script>
+        const apiUrl = @Html.Raw(JsonSerializer.Serialize(ViewData["ApiBaseUrl"]));
+        const specialtyId = @Model.Id;
+    </script>
+    <script src="~/js/chat.js" asp-append-version="true"></script>
+}
