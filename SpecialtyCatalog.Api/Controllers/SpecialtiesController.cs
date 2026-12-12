@@ -112,6 +112,9 @@ public class SpecialtiesController : ControllerBase
             return NotFound();
         }
 
+        // Вместе со специальностью удаляется её обсуждение
+        var messages = await _db.ChatMessages.Where(m => m.SpecialtyId == id).ToListAsync();
+        _db.ChatMessages.RemoveRange(messages);
         _db.Specialties.Remove(specialty);
         await _db.SaveChangesAsync();
 
