@@ -33,6 +33,7 @@
             <td>@item.Name</td>
             <td>@item.Direction?.Name</td>
             <td>
+                <a asp-controller="Chat" asp-action="Index" asp-route-id="@item.Id">Обсуждение</a> |
                 <a asp-action="Edit" asp-route-id="@item.Id">Изменить</a> |
                 <a asp-action="Delete" asp-route-id="@item.Id">Удалить</a>
             </td>
