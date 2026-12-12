@@ -9,4 +9,11 @@ public class AppDbContext : DbContext
 
     public DbSet<Direction> Directions => Set<Direction>();
     public DbSet<Specialty> Specialties => Set<Specialty>();
+    // Используем отдельную таблицу, чтобы не изменять старый общий чат.
+    public DbSet<ChatMessage> ChatMessages => Set<ChatMessage>();
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        modelBuilder.Entity<ChatMessage>().ToTable("DiscussionMessages");
+    }
 }
