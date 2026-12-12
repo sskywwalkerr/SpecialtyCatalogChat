@@ -1,10 +1,15 @@
 using Microsoft.EntityFrameworkCore;
 using SpecialtyCatalog.Api.Data;
+using SpecialtyCatalog.Api.Hubs;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Контроллеры 
 builder.Services.AddControllers();
+builder.Services.AddSignalR();
+builder.Services.AddCors(options => options.AddPolicy("ChatClient", policy =>
+    policy.WithOrigins("http://localhost:5113", "https://localhost:7134")
+        .AllowAnyHeader().AllowAnyMethod().AllowCredentials()));
 
 // Swagger
 builder.Services.AddEndpointsApiExplorer();
@@ -27,6 +32,8 @@ using (var scope = app.Services.CreateScope())
 app.UseSwagger();
 app.UseSwaggerUI();
 
+app.UseCors("ChatClient");
 app.MapControllers();
+app.MapHub<ChatHub>("/hubs/chat");
 
 app.Run();
